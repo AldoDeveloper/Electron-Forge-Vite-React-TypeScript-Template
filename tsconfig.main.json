@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Override untuk lingkungan Node.js/Electron
+    "module": "CommonJS", 
+    "moduleResolution": "Node",
+    "lib": ["ES2020"], // Tidak perlu DOM di Main Process
+
+    // Diperlukan untuk mengakses Global Constant dari Forge/Vite
+  },
+  // Hanya sertakan file Main dan Preload
+  "include": [
+    "src/main.ts", 
+    // "src/preload.ts",
+    // Jangan lupakan file deklarasi tipe global untuk variabel Vite
+    "vite-env.d.ts",
+    "globals.d.ts"
+  ],
+  "exclude": ["node_modules", "src/renderer.tsx", "src/components"]
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Pengaturan wajib untuk React dan DOM
+    "jsx": "react-jsx",
+    "lib": ["DOM", "DOM.Iterable", "ES2020"], // Perlu tipe DOM
+    
+    // Pastikan ini kembali ke NodeNext untuk Vite/React modern
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext"
+  },
+  // Hanya sertakan file Renderer dan komponen React
+  "include": [
+    "src/renderer/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "src/main.ts", "src/preload.ts"]
+}
